@@ -877,7 +877,7 @@
   $("out").onclick = () => setZoom(zoom - 0.3);
   $("reset").onclick = () => setZoom(1);
   function updateMotion() {
-    const text = paused ? "播放動畫" : "暫停動畫";
+    const text = paused ? "Play animation" : "Pause animation";
     $("motion").title = text;
     $("motion").setAttribute("aria-label", text);
     $("motion").innerHTML = icon(paused ? "M7 4l12 8-12 8Z" : "M8 5v14M16 5v14");

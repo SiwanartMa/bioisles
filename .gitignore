@@ -16,3 +16,7 @@
 *.tiff
 
 **/*.quarto_ipynb
+
+# Local Codex instructions and skills
+/AGENTS.md
+/.agents/skills/

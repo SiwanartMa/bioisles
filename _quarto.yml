@@ -15,7 +15,7 @@ execute:
 format:
   html:
     variables:
-      lang: zh-TW
+      lang: en-GB
     theme: none
     anchor-sections: false
     section-divs: false

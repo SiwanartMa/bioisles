@@ -1,0 +1,23 @@
+---
+title: "Standardising training data across experiments"
+description: "I built a data curation workflow that made results from multiple experiments comparable and automated preparation of a machine-learning training set."
+categories: [cleaning, pipelines]
+example: false
+order: 5
+---
+
+## Problem and constraints
+
+Experiments differed in how much data they captured and in the starting composition of their sample libraries. Raw counts alone were a poor basis for assigning consistent training labels.
+
+## My role
+
+I designed the data curation and labelling workflow and prepared the training inputs for a downstream machine-learning project.
+
+## Decision and trade-off
+
+I chose to normalise measurements against the relevant inputs and controls before assigning labels. I automated the labelling step so the same criteria applied across experiments. The labels depend on reliable controls and consistent interpretation of the normalised measurements.
+
+## Outcome
+
+The workflow replaced manual classification with a repeatable preparation step for model training. It made the definition of each training label easier to review across experiments.

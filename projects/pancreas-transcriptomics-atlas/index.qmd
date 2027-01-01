@@ -1,0 +1,25 @@
+---
+title: "An interactive atlas of pancreatic cell communities"
+description: "I built a browser-based atlas that lets researchers explore pancreatic gene expression and cell types directly on tissue maps."
+categories: [spatial, single-cell]
+example: false
+order: 2
+---
+
+## Problem and constraints
+
+Researchers reviewing the study had to navigate separate static figures to compare genes, cell populations and tissue locations. Each new comparison could mean asking someone to generate another plot.
+
+## My role
+
+I developed the Streamlit atlas and connected it to the AnnData files and quality-control metrics produced by the analysis workflow.
+
+## Decision and trade-off
+
+I used the workflow outputs as the dashboard’s data source and organised the interface around genes, cell types and tissue views. Researchers could answer follow-up questions without writing code. I included diagnostic views alongside the tissue maps so users could review annotation patterns and model scores when interpreting a prediction.
+
+## Outcome
+
+The atlas supports gene and cell-type filtering, spatial heatmaps, tissue overlays and figure export. The public repository contains the dashboard implementation.
+
+[Public atlas repository](https://github.com/Spagnoli-Lab/spatial_dashboard) · [Published study](https://pubmed.ncbi.nlm.nih.gov/41223257/) · [Companion workflow](../spatial-pancreas-pipeline/index.qmd)

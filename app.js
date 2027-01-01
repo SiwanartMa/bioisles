@@ -33,15 +33,12 @@ if (publicProfile) {
   $("linkedin").hidden = false;
   $("linkedin").href = profile.linkedin;
 }
-const siteName = (profile.name || "BioIsles") + " · 生物資訊作品集";
+const siteName = (profile.name || "BioIsles") + " · Bioinformatics portfolio";
 if (profile.name) $("owner").textContent = profile.name;
-document.querySelector("#hint span").textContent =
-  projects.length && projects.every((p) => p.example !== false)
-    ? "點選島嶼，查看示意專案"
-    : "點選島嶼，查看相關專案";
+document.querySelector("#hint span").textContent = "Choose an island";
 
 function exampleBadge(project) {
-  return project.example === false ? "" : '<span class="sample">示意案例</span>';
+  return project.example === false ? "" : '<span class="sample">Example</span>';
 }
 function card(project, source) {
   const skill = bySkill(project.skills[0]);
@@ -69,17 +66,17 @@ function renderRoute() {
     document.title = siteName;
     return;
   }
-  const heading = skill?.name || "所有專案";
+  const heading = skill?.name || "All projects";
   document.title = heading + " · " + siteName;
   const matches = projects.filter((p) => !skill || p.skills.includes(skill.id));
   const filters = skills.map((s) => `<a href="#skill/${s.id}">${s.name}</a>`).join("");
   $("panel").innerHTML = `<div class="topbar">
-    <button id="back">${icon("M15 5l-7 7 7 7")}返回地圖</button>
-    <button class="close" id="close" aria-label="關閉並返回地圖">${icon("M6 6l12 12M18 6 6 18")}</button></div>
+    <button id="back">${icon("M15 5l-7 7 7 7")}Back to map</button>
+    <button class="close" id="close" aria-label="Close and return to map">${icon("M6 6l12 12M18 6 6 18")}</button></div>
     <h2 id="panel-title">${safe(heading)}</h2>
     ${skill ? "<p>" + skill.description + "</p>" : '<div class="tags">' + filters + "</div>"}
-    ${matches.map((p) => card(p, skill?.id)).join("") || "<p>此分類目前尚無公開案例。</p>"}
-    <div class="actions">${skill ? '<a href="#projects">查看所有專案</a>' : '<a href="#map">返回地圖</a>'}
+    ${matches.map((p) => card(p, skill?.id)).join("") || "<p>No public projects in this category yet.</p>"}
+    <div class="actions">${skill ? '<a href="#projects">All projects</a>' : '<a href="#map">Back to map</a>'}
     ${publicProfile ? '<a target="_blank" rel="noopener" href="' + safe(profile.linkedin) + '">LinkedIn ↗</a>' : ""}</div>`;
   $("back").onclick = $("close").onclick = () => (location.hash = "map");
   if (!modal.open) modal.showModal();

@@ -1,5 +1,5 @@
 ---
-pagetitle: "BioIsles · 生物資訊作品集"
+pagetitle: "BioIsles · Bioinformatics portfolio"
 css: style.css
 listing:
   id: catalogue
@@ -15,7 +15,7 @@ listing:
 ```{=html}
 
     <header>
-      <a href="#map" aria-label="BioIsles 群島首頁" class="brand">
+      <a href="#map" aria-label="BioIsles home" class="brand">
         <svg
           viewBox="0 0 56 50"
           width="52"
@@ -31,24 +31,24 @@ listing:
             d="M4 30 20 9l10 13 6-5 15 13M14 18l6 2 5-4M3 33q6-4 12 0t12 0 12 0 13 0M9 41q4-3 10 0t11 0 14 0"
           />
         </svg>
-        <strong>BioIsles</strong><span id="owner">生物資訊作品集</span>
+        <strong>BioIsles</strong><span id="owner">Bioinformatics portfolio</span>
       </a>
       <nav>
         <a hidden id="linkedin" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <button class="circle" id="motion" aria-label="暫停動畫"></button>
+        <button class="circle" id="motion" aria-label="Pause animation"></button>
         <a class="all" href="#projects"
           ><svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="3" width="7" height="7" rx="1.6" />
             <rect x="14" y="3" width="7" height="7" rx="1.6" />
             <rect x="3" y="14" width="7" height="7" rx="1.6" />
             <rect x="14" y="14" width="7" height="7" rx="1.6" /></svg
-          >查看所有專案</a
+          >All projects</a
         >
       </nav>
     </header>
-    <main aria-label="生物資訊技能地圖">
+    <main aria-label="Bioinformatics skill map">
       <div id="ocean"><canvas id="world" aria-hidden="true"></canvas></div>
-      <div id="labels" aria-label="依技能瀏覽專案"></div>
+      <div id="labels" aria-label="Browse projects by skill"></div>
       <div id="hint">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4l15 7-7 2-2 7zM14 14l5 5" /></svg
         ><span></span>
@@ -67,15 +67,15 @@ listing:
         </svg>
       </div>
       <div class="tools">
-        <button id="reset" class="circle" aria-label="回到全圖" title="回到全圖">
+        <button id="reset" class="circle" aria-label="Reset view" title="Reset view">
           <svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" /></svg>
         </button>
         <div class="zoom">
-          <button id="in" aria-label="放大" title="放大">+</button
-          ><button id="out" aria-label="縮小" title="縮小">−</button>
+          <button id="in" aria-label="Zoom in" title="Zoom in">+</button
+          ><button id="out" aria-label="Zoom out" title="Zoom out">−</button>
         </div>
       </div>
-      <noscript>請開啟 JavaScript 以瀏覽互動地圖與專案。</noscript>
+      <noscript>Enable JavaScript to explore the interactive map and projects.</noscript>
     </main>
     <dialog aria-labelledby="panel-title"><div id="panel"></div></dialog>
 

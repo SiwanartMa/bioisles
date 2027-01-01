@@ -1,0 +1,23 @@
+---
+title: "A portable workflow for single-cell analysis"
+description: "I made single-cell analysis configurable across a compute cluster and local environments, with reports and run records for comparing results."
+categories: [pipelines, single-cell]
+example: false
+order: 4
+---
+
+## Problem and constraints
+
+The team needed to run the same analysis on a high-performance computing cluster and on local machines. Sample lists and resource needs changed across runs, and the workflow produced several types of outputs that had to stay associated with the right run.
+
+## My role
+
+I organised the analysis into a Nextflow pipeline and built an R Shiny dashboard for reviewing its outputs.
+
+## Decision and trade-off
+
+I moved sample lists and run parameters into separate input files so users could change them without editing the pipeline. I used Docker and Singularity to manage software dependencies across environments and adjusted resource requests for the cluster. The pipeline produced results, summary statistics and a record of the parameters used in each run.
+
+## Outcome
+
+The workflow gave users a consistent way to run the analysis and inspect the results. Run records made it possible to compare settings when reviewing differences between outputs.

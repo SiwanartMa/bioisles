@@ -16,8 +16,8 @@ share.onclick = async () => {
   url.hash = "";
   try {
     await navigator.clipboard.writeText(url.href);
-    share.textContent = "已複製連結";
+    share.textContent = "Link copied";
   } catch {
-    prompt("複製以下專案連結", url.href);
+    prompt("Copy this project link", url.href);
   }
 };

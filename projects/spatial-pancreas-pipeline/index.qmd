@@ -1,0 +1,28 @@
+---
+title: "A reproducible workflow for spatial pancreas analysis"
+description: "I automated spatial data quality checks, cell typing and gene-expression projection in a Nextflow workflow for a published pancreas study."
+categories: [spatial, pipelines, single-cell]
+example: false
+order: 1
+image: spatial-workflow.png
+---
+
+## Problem and constraints
+
+The study combined spatial transcriptomics with a single-cell reference to examine how cell populations are organised in the pancreas. Processing segmentation masks and transcript coordinates by hand made it difficult to run the same checks consistently across samples.
+
+## My role
+
+I built the Nextflow workflow, managed dependencies with Conda and Mamba, and wrote operating instructions for the research team. I am a co-author of the study.
+
+## Decision and trade-off
+
+I placed visual quality checks between segmentation filtering and downstream analysis. The workflow generates overlays so a researcher can inspect how segmented cells line up with transcript coordinates. That adds a reviewable intermediate output before pciSeq assigns cell types and Tangram uses the single-cell reference to project gene expression onto tissue.
+
+![The workflow produces a quality-control overlay before assigning cell types and projecting gene expression. This schematic summarises the published analysis workflow.](spatial-workflow.png){fig-alt="Segmentation masks and transcript coordinates feed into filtering and visual checks, then into cell typing and expression projection."}
+
+## Validation and outcome
+
+The workflow exports annotated spatial data in AnnData format and reports for reviewing the projections. On the project’s high-performance computing (HPC) platform, runtime fell from hours to about seven minutes per sample in the project benchmark. Runtime depends on the data and compute environment.
+
+[Public Nextflow workflow](https://github.com/Spagnoli-Lab/spatial_pancreas_community_pipeline) · [Published study](https://pubmed.ncbi.nlm.nih.gov/41223257/) · [Companion atlas](../pancreas-transcriptomics-atlas/index.qmd)

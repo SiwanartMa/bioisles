@@ -1,0 +1,23 @@
+---
+title: "Recovering lineage tags in single-cell RNA sequencing"
+description: "I adapted a lineage-tracing analysis to a different sequencing workflow and resolved two causes of missing or mismatched lineage tags."
+categories: [single-cell, pipelines]
+example: false
+order: 3
+---
+
+## Problem and constraints
+
+The study used CellTag, a way to track related cells with genetic barcodes, to examine differentiation. The lineage analysis software expected barcodes in a different format from the sequencing workflow we used. A tag sequence missing from the standard alignment reference could also lead to lost evidence.
+
+## My role
+
+I oversaw the single-cell RNA sequencing analysis, from read processing to quality control and cell-state annotation. I investigated both the barcode mapping and the reference used for alignment.
+
+## Decision and trade-off
+
+I handled the two issues separately. I adapted the input mapping to match the barcode conventions of the sequencing workflow and added the necessary tag annotation to a versioned reference. Recording the reference release made the custom alignment reproducible for later runs.
+
+## Validation and outcome
+
+The revised workflow could associate cell barcodes with lineage tags and retain tag reads during alignment. I also used Seurat to check that the observed cell states matched the expected stages of differentiation. This was a biological plausibility check alongside the technical checks.
