@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$pagetitle$ · BioIsles</title>
+$for(header-includes)$
+$header-includes$
+$endfor$
+$for(css)$
+<link rel="stylesheet" href="$css$">
+$endfor$
+</head>
+<body>
+<nav><a href="../../index.html#map" class="home">BioIsles</a>
+<a id="back" href="../../index.html#projects">所有專案</a>
+<button id="share">複製專案連結</button></nav>
+<main>
+<header>
+$if(example)$<span class="sample">示意案例 · 虛構情境</span>$endif$
+<h1>$title$</h1>
+<p>$description$</p>
+<div class="tags">$for(categories)$<a href="../../index.html#skill/$categories$">$categories$</a>$endfor$</div>
+</header>
+$body$
+<footer><a href="../../index.html#projects">查看所有專案 →</a><a href="../../index.html#map">返回群島</a></footer>
+</main>
+<script src="../../site.js"></script>
+<script src="../../article.js"></script>
+$for(include-after)$
+$include-after$
+$endfor$
+</body></html>

@@ -1,0 +1,5 @@
+<div class="list" hidden>
+<% for (const item of items) { %>
+<a class="entry" href="<%- item.path %>" data-skills="<%= item.categories.join(',') %>" data-example="<%= item.example !== false %>" data-image="<%= item.image || '' %>"><strong><%= item.title %></strong><span><%= item.description %></span></a>
+<% } %>
+</div>

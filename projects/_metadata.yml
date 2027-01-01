@@ -1,0 +1,6 @@
+example: true
+format:
+  html:
+    template: ../article.html
+    css: ../article.css
+    lightbox: true

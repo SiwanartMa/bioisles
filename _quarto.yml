@@ -1,0 +1,23 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - projects/*/index.qmd
+  resources:
+    - vendor/
+    - "*.js"
+website:
+  search: false
+  navbar: false
+execute:
+  enabled: false
+format:
+  html:
+    variables:
+      lang: zh-TW
+    theme: none
+    anchor-sections: false
+    section-divs: false
+    html-math-method: plain
+    minimal: true
